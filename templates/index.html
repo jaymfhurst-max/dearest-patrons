@@ -234,39 +234,41 @@
         if (panel === 'log') renderLog();
     }
 
-    function renderEvents(events, container, highlightNew) {
-        container.innerHTML = '';
-        events.slice().reverse().forEach((e, i) => {
-            const div = document.createElement('div');
-            div.className = 'event';
-            const isNew = highlightNew && i < (events.length - knownCount);
-            div.innerHTML = `
-                <div class="event-time">${e.timestamp}</div>
-                <div class="event-text ${isNew ? 'new' : ''}">${e.text}</div>
-            `;
-            container.appendChild(div);
+    function renderEvents(events, container, highlightNew, limit) {
+    container.innerHTML = '';
+    let display = events.slice().reverse();
+    if (limit) display = display.slice(0, limit);
+    display.forEach((e, i) => {
+        const div = document.createElement('div');
+        div.className = 'event';
+        const isNew = highlightNew && i === 0;
+        div.innerHTML = `
+            <div class="event-time">${e.timestamp}</div>
+            <div class="event-text ${isNew ? 'new' : ''}">${e.text}</div>
+        `;
+        container.appendChild(div);
+    });
+}
+
+function renderLog() {
+    fetch('/events')
+        .then(r => r.json())
+        .then(events => {
+            renderEvents(events, document.getElementById('log-content'), false, null);
         });
-    }
+}
 
-    function renderLog() {
-        fetch('/events')
-            .then(r => r.json())
-            .then(events => {
-                renderEvents(events, document.getElementById('log-content'), false);
-            });
-    }
-
-    function poll() {
-        fetch('/events')
-            .then(r => r.json())
-            .then(events => {
-                const ticker = document.getElementById('ticker');
-                if (events.length !== knownCount) {
-                    renderEvents(events, ticker, true);
-                    knownCount = events.length;
-                }
-            });
-    }
+function poll() {
+    fetch('/events')
+        .then(r => r.json())
+        .then(events => {
+            const ticker = document.getElementById('ticker');
+            if (events.length !== knownCount) {
+                renderEvents(events, ticker, true, 3);
+                knownCount = events.length;
+            }
+        });
+}
 
     poll();
     setInterval(poll, 5000);
