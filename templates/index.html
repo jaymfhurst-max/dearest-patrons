@@ -62,6 +62,11 @@
             max-width: 800px;
         }
 
+        #ticker-panel .chronicle-frame {
+            border: 1px solid #3a3428;
+            padding: 24px 28px;
+        }
+
         .panel.active {
             display: block;
         }
@@ -179,7 +184,9 @@
 <!-- LIVE TICKER -->
 <div id="ticker-panel" class="panel active">
     <h2>Dispatches from the field</h2>
-    <div id="ticker"></div>
+    <div class="chronicle-frame">
+        <div id="ticker"></div>
+    </div>
 </div>
 
 <!-- QUEST LOG -->
