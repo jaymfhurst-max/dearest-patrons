@@ -41,7 +41,7 @@ def engine_loop():
             log.append(event)
             save_log(log)
             print(f"[{event['timestamp']}] {event['text']}")
-        time.sleep(15)
+        time.sleep(30)
 
 def start_engine():
     thread = threading.Thread(target=engine_loop, daemon=True)
