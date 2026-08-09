@@ -158,6 +158,27 @@
         .stat span {
             color: #c9b99a;
         }
+        @keyframes fadetype {
+            0%   { opacity: 0; }
+            20%  { opacity: 1; }
+            100% { opacity: 1; }
+        }
+
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+            color: #c9b99a;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50%       { opacity: 0; }
+        }
+
+        .event-text.typing {
+            animation: fadetype 1.5s ease forwards;
+        }
     </style>
 </head>
 <body>
@@ -244,7 +265,7 @@
         const isNew = highlightNew && i === 0;
         div.innerHTML = `
             <div class="event-time">${e.timestamp}</div>
-            <div class="event-text ${isNew ? 'new' : ''}">${e.text}</div>
+            <div class="event-text ${isNew ? 'typing typing-cursor' : ''}">${e.text}</div>
         `;
         container.appendChild(div);
     });
