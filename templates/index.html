@@ -246,50 +246,46 @@
 
 <script>
     let knownCount = 0;
-
-    function show(panel) {
-        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-        document.getElementById(panel + '-panel').classList.add('active');
-        event.target.classList.add('active');
-        if (panel === 'log') renderLog();
-    }
+    let lastTopText = '';
 
     function renderEvents(events, container, highlightNew, limit) {
-    container.innerHTML = '';
-    let display = events.slice().reverse();
-    if (limit) display = display.slice(0, limit);
-    display.forEach((e, i) => {
-        const div = document.createElement('div');
-        div.className = 'event';
-        const isNew = highlightNew && i === 0;
-        div.innerHTML = `
-            <div class="event-time">${e.timestamp}</div>
-            <div class="event-text ${isNew ? 'typing typing-cursor' : ''}">${e.text}</div>
-        `;
-        container.appendChild(div);
-    });
-}
-
-function renderLog() {
-    fetch('/events')
-        .then(r => r.json())
-        .then(events => {
-            renderEvents(events, document.getElementById('log-content'), false, null);
+        container.innerHTML = '';
+        let display = events.slice().reverse();
+        if (limit) display = display.slice(0, limit);
+        display.forEach((e, i) => {
+            const div = document.createElement('div');
+            div.className = 'event';
+            const isNew = highlightNew && i === 0 && e.text !== lastTopText;
+            div.innerHTML = `
+                <div class="event-time">${e.timestamp}</div>
+                <div class="event-text ${isNew ? 'typing typing-cursor' : ''}">${e.text}</div>
+            `;
+            container.appendChild(div);
         });
-}
+        if (highlightNew && display.length > 0) {
+            lastTopText = display[0].text;
+        }
+    }
 
-function poll() {
-    fetch('/events')
-        .then(r => r.json())
-        .then(events => {
-            const ticker = document.getElementById('ticker');
-            if (events.length !== knownCount) {
-                renderEvents(events, ticker, true, 5);
-                knownCount = events.length;
-            }
-        });
-}
+    function renderLog() {
+        fetch('/events')
+            .then(r => r.json())
+            .then(events => {
+                renderEvents(events, document.getElementById('log-content'), false, null);
+            });
+    }
+
+    function poll() {
+        fetch('/events')
+            .then(r => r.json())
+            .then(events => {
+                const ticker = document.getElementById('ticker');
+                if (events.length !== knownCount) {
+                    renderEvents(events, ticker, true, 3);
+                    knownCount = events.length;
+                }
+            });
+    }
 
     poll();
     setInterval(poll, 5000);
