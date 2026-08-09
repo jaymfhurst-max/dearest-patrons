@@ -160,7 +160,7 @@
         }
         @keyframes fadetype {
             0%   { opacity: 0; }
-            20%  { opacity: 1; }
+            50%  { opacity: 0; }
             100% { opacity: 1; }
         }
 
@@ -177,7 +177,7 @@
         }
 
         .event-text.typing {
-            animation: fadetype 3s ease forwards;
+            animation: fadetype 4s ease forwards;
             color: #e8d5b0;
             border-left: 2px solid #c9b99a;
             padding-left: 8px;
@@ -279,8 +279,10 @@
             .then(r => r.json())
             .then(events => {
                 const ticker = document.getElementById('ticker');
-                renderEvents(events, ticker, true, 3);
-                knownCount = events.length;
+                if (events.length !== knownCount) {
+                    knownCount = events.length;
+                    renderEvents(events, ticker, true, 3);
+                }
             });
     }
 
