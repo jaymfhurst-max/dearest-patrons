@@ -233,6 +233,7 @@
         document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
         document.getElementById(panel + '-panel').classList.add('active');
         document.querySelector('button[onclick="show(\'' + panel + '\')"]').classList.add('active');
+        if (panel === 'log') renderLog();
     }
 
     function renderEvents(events, container, highlightNew, limit) {
