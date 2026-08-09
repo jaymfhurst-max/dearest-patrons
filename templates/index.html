@@ -101,8 +101,10 @@
             color: #c9b99a;
         }
 
-        .event-text.new {
+        .event-text.typing {
             color: #e8d5b0;
+            border-left: 2px solid #c9b99a;
+            padding-left: 8px;
         }
 
         /* QUEST INFO */
@@ -157,20 +159,6 @@
 
         .stat span {
             color: #c9b99a;
-        }
-    
-        .typing-cursor::after {
-            content: '|';
-            animation: blink 1s step-end infinite;
-            color: #c9b99a;
-            margin-left: 2px;
-        }
-
-
-        .event-text.typing {
-            color: #e8d5b0;
-            border-left: 2px solid #c9b99a;
-            padding-left: 8px;
         }
     </style>
 </head>
@@ -239,6 +227,13 @@
 
 <script>
     let knownCount = 0;
+
+    function show(panel) {
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        document.getElementById(panel + '-panel').classList.add('active');
+        document.querySelector('button[onclick="show(\'' + panel + '\')"]').classList.add('active');
+    }
 
     function renderEvents(events, container, highlightNew, limit) {
         container.innerHTML = '';
