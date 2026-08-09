@@ -16,7 +16,7 @@ QUEST = {
 
 ADVENTURERS = [
     {
-        "name": "Dan Adam",
+        "name": "Dan",
         "class": "Wizard",
         "health": 5,
         "strength": 2,
@@ -29,7 +29,7 @@ ADVENTURERS = [
         "status": "Healthy"
     },
     {
-        "name": "Julia Strudwick",
+        "name": "Julia",
         "class": "Druid",
         "health": 7,
         "strength": 4,
@@ -42,7 +42,7 @@ ADVENTURERS = [
         "status": "Healthy"
     },
     {
-        "name": "Jay Hurst",
+        "name": "Jay",
         "class": "Warlock",
         "health": 6,
         "strength": 3,
@@ -55,7 +55,7 @@ ADVENTURERS = [
         "status": "Healthy"
     },
     {
-        "name": "Ed Warner",
+        "name": "Ed",
         "class": "Bard",
         "health": 5,
         "strength": 2,
@@ -68,7 +68,7 @@ ADVENTURERS = [
         "status": "Healthy"
     },
     {
-        "name": "Mira Coldfen",
+        "name": "Bert",
         "class": "Barbarian",
         "health": 10,
         "strength": 10,
