@@ -249,7 +249,6 @@
 
 <script>
     let knownCount = 0;
-    let lastTopText = '';
 
     function renderEvents(events, container, highlightNew, limit) {
         container.innerHTML = '';
@@ -258,16 +257,13 @@
         display.forEach((e, i) => {
             const div = document.createElement('div');
             div.className = 'event';
-            const isNew = highlightNew && i === 0 && e.text !== lastTopText;
+            const isNew = highlightNew && i === 0;
             div.innerHTML = `
                 <div class="event-time">${e.timestamp}</div>
                 <div class="event-text ${isNew ? 'typing typing-cursor' : ''}">${e.text}</div>
             `;
             container.appendChild(div);
         });
-        if (highlightNew && display.length > 0) {
-            lastTopText = display[0].text;
-        }
     }
 
     function renderLog() {
@@ -283,10 +279,8 @@
             .then(r => r.json())
             .then(events => {
                 const ticker = document.getElementById('ticker');
-                if (events.length !== knownCount) {
-                    renderEvents(events, ticker, true, 3);
-                    knownCount = events.length;
-                }
+                renderEvents(events, ticker, true, 3);
+                knownCount = events.length;
             });
     }
 
