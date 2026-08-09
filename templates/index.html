@@ -264,7 +264,7 @@ function poll() {
         .then(events => {
             const ticker = document.getElementById('ticker');
             if (events.length !== knownCount) {
-                renderEvents(events, ticker, true, 3);
+                renderEvents(events, ticker, true, 5);
                 knownCount = events.length;
             }
         });
